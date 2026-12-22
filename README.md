@@ -196,8 +196,9 @@ Each brought fixes with it; they are listed in [All changes from Cosmoe](docs/ch
 ## Building
 
 Hokku has no packages or releases of its own yet, so you build it from this repository.
-Hokku builds on Linux and macOS. The Windows instructions come from upstream
-Cosmoe and haven't been verified with Hokku.
+Hokku builds on Linux and macOS. [@trufae](https://github.com/trufae) contributed
+the macOS port and tested it on Apple silicon. The Windows instructions come
+from upstream Cosmoe and haven't been verified with Hokku.
 
 ### Linux
 

@@ -856,7 +856,7 @@ executable(
 
 # Themes for Appearance and hokku-theme
 install_subdir('data/themes', install_dir: dir_cosmoe_data)
-if is_linux
+if not is_darwin
     # The Haiku and Gonx looks for GTK 3 apps (data/linux/gtk/generate.py makes them)
     foreach theme : ['Haiku', 'Gonx']
         install_subdir('data/linux/gtk' / theme, install_dir: dir_data / 'themes')
@@ -1209,7 +1209,7 @@ endif
 # Clean up stale libbe.so from /usr/local/lib if installing to a different directory
 # This prevents the dynamic linker from finding an outdated library.
 # Staged (DESTDIR) installs are for packaging and must not touch the host.
-if is_linux and dir_lib != '/usr/local/lib'
+if not is_darwin and dir_lib != '/usr/local/lib'
     meson.add_install_script('sh', '-c',
         'if [ "$MESON_INSTALL_DESTDIR_PREFIX" = "$MESON_INSTALL_PREFIX" ] ' +
         '&& [ -f /usr/local/lib/libbe.so ]; then ' +
