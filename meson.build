@@ -241,16 +241,10 @@ if is_darwin
 	# String.h, StringList.h, Locale.h and Menu.h collide with SDK headers
 	# on case-insensitive volumes. Give these directories exact-case lookup.
 	virtual_root = meson.current_build_dir() / 'mac-headers'
-	virtual_dirs = [
-		'headers/os/support', 'headers/os/locale', 'headers/os/interface',
-		# Tracker's AutoLock.h and the kernel's list.h also differ only in case.
-		'headers/private/tracker', 'headers/private/kernel/util',
-	]
-	configure_file(
-		output: 'mac-headers.json',
-		command: [find_program('python3'), files('build/mac-headers.py'), virtual_root, virtual_dirs],
-		capture: true,
-	)
+	virtual_dirs = run_command(
+		find_program('python3'), files('build/mac-headers.py'), virtual_root,
+		check: true,
+	).stdout().strip().split()
 	mac_args = ['-ivfsoverlay', meson.current_build_dir() / 'mac-headers.json']
 	real_dirs = []
 	foreach entry : public_inc_entries

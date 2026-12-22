@@ -61,6 +61,9 @@ build: configure
 configure:
 	$(PKG_CONFIG_SETUP) meson setup $(CROSS_FILE) $(BUILDDIR) --reconfigure
 
+test: build
+	meson test -C $(BUILDDIR) --print-errorlogs
+
 install: configure
 	ninja -C $(BUILDDIR) install
 

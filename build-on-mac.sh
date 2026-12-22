@@ -16,6 +16,9 @@ fi
 
 if [[ ! -f builddir/build.ninja || ${1:-} == configure ]]; then
     meson setup --reconfigure builddir --prefix="${PREFIX:-/usr/local}"
+else
+    # Pick up added and removed headers before any incremental build.
+    python3 build/mac-headers.py builddir/mac-headers >/dev/null
 fi
 case ${1:-build} in
     configure) ;;
